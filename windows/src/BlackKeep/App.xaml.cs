@@ -126,6 +126,7 @@ namespace BlackKeep
             try
             {
                 _coordinator?.EmergencyRestore();
+                _trayService?.Dispose();
                 _mainWindow?.ForceClose();
             }
             finally

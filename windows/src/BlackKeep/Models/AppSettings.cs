@@ -10,6 +10,9 @@ namespace BlackKeep.Models
     public sealed class AppSettings
     {
         [DataMember]
+        public BlackoutMode DefaultMode { get; set; } = BlackoutMode.VirtualDisplayOff;
+
+        [DataMember]
         public UnlockMode UnlockMode { get; set; } = UnlockMode.Quick;
 
         [DataMember]
@@ -43,6 +46,9 @@ namespace BlackKeep.Models
         public bool MinimizeToTrayOnClose { get; set; } = true;
 
         [DataMember]
+        public bool PinTrayMenu { get; set; } = false;
+
+        [DataMember]
         public bool StartWithWindows { get; set; } = false;
 
         [DataMember]
@@ -71,6 +77,10 @@ namespace BlackKeep.Models
             {
                 HotkeyModifiers = NativeMethods.MOD_CONTROL | NativeMethods.MOD_ALT;
                 HotkeyVirtualKey = 0x42;
+            }
+            if (!Enum.IsDefined(typeof(BlackoutMode), DefaultMode))
+            {
+                DefaultMode = BlackoutMode.VirtualDisplayOff;
             }
             if (!Enum.IsDefined(typeof(UnlockMode), UnlockMode))
             {

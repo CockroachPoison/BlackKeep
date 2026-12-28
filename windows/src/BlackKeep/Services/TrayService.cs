@@ -14,6 +14,7 @@ namespace BlackKeep.Services
         private readonly ThemeService _themeService;
         private readonly NotifyIcon _notifyIcon;
         private TrayMenuWindow _activeMenu;
+        private DateTime _lastMenuClosedUtc = DateTime.MinValue;
         private Icon _idleIcon;
         private Icon _activeIcon;
         private bool _disposed;
@@ -51,7 +52,10 @@ namespace BlackKeep.Services
         {
             if (e.Button == MouseButtons.Left)
             {
-                ClosePopupMenu();
+                if (_activeMenu != null && !_activeMenu.IsPinned)
+                {
+                    _activeMenu.CloseAnimated();
+                }
                 ShowMainWindowRequested?.Invoke(this, EventArgs.Empty);
             }
         }
@@ -60,11 +64,11 @@ namespace BlackKeep.Services
         {
             if (e.Button == MouseButtons.Right)
             {
-                ShowPopupMenu();
+                ToggleOrShowPopupMenu();
             }
         }
 
-        private void ShowPopupMenu()
+        private void ToggleOrShowPopupMenu()
         {
             if (_disposed) return;
 
@@ -75,13 +79,39 @@ namespace BlackKeep.Services
             {
                 if (_disposed) return;
 
-                ClosePopupMenu();
+                if (_activeMenu != null)
+                {
+                    if (_activeMenu.IsClosing)
+                    {
+                        return;
+                    }
+                    if (_activeMenu.IsPinned)
+                    {
+                        _activeMenu.BringToFront();
+                    }
+                    else
+                    {
+                        _activeMenu.CloseAnimated();
+                    }
+                    return;
+                }
+
+                // 防止右键刚收起菜单又立刻弹出
+                if ((DateTime.UtcNow - _lastMenuClosedUtc).TotalMilliseconds < 250)
+                {
+                    return;
+                }
+
                 _activeMenu = new TrayMenuWindow(
                     _coordinator,
                     () => ShowMainWindowRequested?.Invoke(this, EventArgs.Empty),
                     () => ExitRequested?.Invoke(this, EventArgs.Empty),
                     ShowBalloon);
-                _activeMenu.Closed += (s, args) => _activeMenu = null;
+                _activeMenu.Closed += (s, args) =>
+                {
+                    _lastMenuClosedUtc = DateTime.UtcNow;
+                    _activeMenu = null;
+                };
                 _activeMenu.ShowAtCursor();
             }));
         }
@@ -90,7 +120,7 @@ namespace BlackKeep.Services
         {
             if (_activeMenu != null)
             {
-                _activeMenu.CloseSafe();
+                _activeMenu.CloseImmediate();
                 _activeMenu = null;
             }
         }

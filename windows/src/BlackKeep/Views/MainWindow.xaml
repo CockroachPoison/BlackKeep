@@ -715,9 +715,10 @@
                                                 Background="{DynamicResource Theme.ElevatedBg}"
                                                 CornerRadius="8"
                                                 Padding="9,3.5"
-                                                Margin="0,0,7,0">
+                                                Margin="0,0,7,0"
+                                                Visibility="Collapsed">
                                             <TextBlock x:Name="ModeTagText"
-                                                       Text="{DynamicResource Str.TagOffline}"
+                                                       Text=""
                                                        FontSize="11"
                                                        FontWeight="SemiBold"
                                                        Foreground="{DynamicResource Theme.TextSecondary}" />
@@ -772,23 +773,35 @@
                                 Style="{StaticResource ActionTileButton}"
                                 Click="StartVirtualOffButton_Click">
                             <StackPanel>
-                                <Border Width="38"
-                                        Height="38"
-                                        CornerRadius="12"
-                                        Background="{DynamicResource Theme.AccentContainer}"
-                                        HorizontalAlignment="Left"
-                                        Margin="0,0,0,12">
-                                    <Path Data="M 12,3 L 12,11 M 7.2,6.2 A 7.5,7.5 0 1 0 16.8,6.2"
-                                          Stroke="{DynamicResource Theme.OnAccentContainer}"
-                                          StrokeThickness="1.9"
-                                          StrokeStartLineCap="Round"
-                                          StrokeEndLineCap="Round"
-                                          Width="18"
-                                          Height="18"
-                                          Stretch="Uniform"
-                                          HorizontalAlignment="Center"
-                                          VerticalAlignment="Center" />
-                                </Border>
+                                <Grid Margin="0,0,0,12">
+                                    <Border Width="38"
+                                            Height="38"
+                                            CornerRadius="12"
+                                            Background="{DynamicResource Theme.AccentContainer}"
+                                            HorizontalAlignment="Left">
+                                        <Path Data="M 12,3 L 12,11 M 7.2,6.2 A 7.5,7.5 0 1 0 16.8,6.2"
+                                              Stroke="{DynamicResource Theme.OnAccentContainer}"
+                                              StrokeThickness="1.9"
+                                              StrokeStartLineCap="Round"
+                                              StrokeEndLineCap="Round"
+                                              Width="18"
+                                              Height="18"
+                                              Stretch="Uniform"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                                    </Border>
+                                    <Border x:Name="VirtualDefaultBadge"
+                                            Background="{DynamicResource Theme.AccentContainer}"
+                                            CornerRadius="7"
+                                            Padding="7,2"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Top">
+                                        <TextBlock Text="{DynamicResource Str.TagDefault}"
+                                                   FontSize="10.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource Theme.OnAccentContainer}" />
+                                    </Border>
+                                </Grid>
                                 <TextBlock Text="{DynamicResource Str.TileScreenOff}"
                                            FontSize="15"
                                            FontWeight="SemiBold"
@@ -804,20 +817,33 @@
                                 Style="{StaticResource ActionTileButton}"
                                 Click="StartOverlayButton_Click">
                             <StackPanel>
-                                <Border Width="38"
-                                        Height="38"
-                                        CornerRadius="12"
-                                        Background="{DynamicResource Theme.SecondaryContainer}"
-                                        HorizontalAlignment="Left"
-                                        Margin="0,0,0,12">
-                                    <Path Data="M 12,3 A 9,9 0 1 0 21,12 A 7,7 0 0 1 12,3 Z"
-                                          Fill="{DynamicResource Theme.OnSecondaryContainer}"
-                                          Width="18"
-                                          Height="18"
-                                          Stretch="Uniform"
-                                          HorizontalAlignment="Center"
-                                          VerticalAlignment="Center" />
-                                </Border>
+                                <Grid Margin="0,0,0,12">
+                                    <Border Width="38"
+                                            Height="38"
+                                            CornerRadius="12"
+                                            Background="{DynamicResource Theme.SecondaryContainer}"
+                                            HorizontalAlignment="Left">
+                                        <Path Data="M 12,3 A 9,9 0 1 0 21,12 A 7,7 0 0 1 12,3 Z"
+                                              Fill="{DynamicResource Theme.OnSecondaryContainer}"
+                                              Width="18"
+                                              Height="18"
+                                              Stretch="Uniform"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                                    </Border>
+                                    <Border x:Name="OverlayDefaultBadge"
+                                            Background="{DynamicResource Theme.AccentContainer}"
+                                            CornerRadius="7"
+                                            Padding="7,2"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Top"
+                                            Visibility="Collapsed">
+                                        <TextBlock Text="{DynamicResource Str.TagDefault}"
+                                                   FontSize="10.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource Theme.OnAccentContainer}" />
+                                    </Border>
+                                </Grid>
                                 <TextBlock Text="{DynamicResource Str.TileOverlay}"
                                            FontSize="15"
                                            FontWeight="SemiBold"
@@ -920,6 +946,10 @@
                         <Button Style="{StaticResource SummaryNavButton}" Click="GoToSettingsButton_Click">
                             <StackPanel>
                                 <Grid Margin="0,2,0,10">
+                                    <TextBlock Text="{DynamicResource Str.LabelBlackoutMode}" FontSize="13" Foreground="{DynamicResource Theme.TextSecondary}" />
+                                    <TextBlock x:Name="SummaryBlackoutModeText" Text="{DynamicResource Str.ModeVirtualOff}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource Theme.TextPrimary}" HorizontalAlignment="Right" />
+                                </Grid>
+                                <Grid Margin="0,0,0,10">
                                     <TextBlock Text="{DynamicResource Str.LabelUnlockMode}" FontSize="13" Foreground="{DynamicResource Theme.TextSecondary}" />
                                     <TextBlock x:Name="SummaryUnlockText" Text="{DynamicResource Str.UnlockQuick}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource Theme.TextPrimary}" HorizontalAlignment="Right" />
                                 </Grid>
@@ -1015,6 +1045,21 @@
                     <TextBlock Style="{StaticResource SectionLabel}" Text="{DynamicResource Str.SectionControl}" />
                     <Border Style="{StaticResource GroupCard}">
                         <StackPanel>
+                            <StackPanel Margin="16,13">
+                                <TextBlock Text="{DynamicResource Str.LabelBlackoutMode}" FontSize="13.5" FontWeight="Medium" Foreground="{DynamicResource Theme.TextPrimary}" />
+                                <TextBlock Text="{DynamicResource Str.BlackoutModeDesc}" FontSize="11.5" Foreground="{DynamicResource Theme.TextSecondary}" Margin="0,2,0,9" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <RadioButton x:Name="ModeVirtualOffRadio" Grid.Column="0" Style="{StaticResource SegmentRadio}" GroupName="BlackoutModeGroup" Content="{DynamicResource Str.ModeVirtualOff}" Checked="BlackoutMode_Changed" />
+                                    <RadioButton x:Name="ModeOverlayRadio" Grid.Column="1" Style="{StaticResource SegmentRadio}" GroupName="BlackoutModeGroup" Content="{DynamicResource Str.ModeOverlay}" Checked="BlackoutMode_Changed" />
+                                </Grid>
+                            </StackPanel>
+
+                            <Border Style="{StaticResource RowDivider}" />
+
                             <StackPanel Margin="16,13">
                                 <TextBlock Text="{DynamicResource Str.LabelUnlockMode}" FontSize="13.5" FontWeight="Medium" Foreground="{DynamicResource Theme.TextPrimary}" />
                                 <TextBlock Text="{DynamicResource Str.UnlockDesc}" FontSize="11.5" Foreground="{DynamicResource Theme.TextSecondary}" Margin="0,2,0,9" />

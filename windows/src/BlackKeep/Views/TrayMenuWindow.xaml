@@ -8,12 +8,13 @@
         ShowInTaskbar="False"
         Topmost="True"
         SizeToContent="Height"
-        Width="274"
+        Width="284"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True"
         FontFamily="Microsoft YaHei UI, Segoe UI"
         Deactivated="Window_Deactivated"
-        KeyDown="Window_KeyDown">
+        KeyDown="Window_KeyDown"
+        SizeChanged="Window_SizeChanged">
     <Window.Resources>
         <!-- 普通菜单项按钮 -->
         <Style x:Key="MenuRowButton" TargetType="Button">
@@ -93,6 +94,30 @@
             </Setter>
         </Style>
 
+        <!-- 顶部小图标按钮（锁定/关闭） -->
+        <Style x:Key="HeaderIconButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="7">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Theme.CardHoverBg}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <Style x:Key="MenuDivider" TargetType="Border">
             <Setter Property="Height" Value="1" />
             <Setter Property="Background" Value="{DynamicResource Theme.Divider}" />
@@ -101,35 +126,86 @@
     </Window.Resources>
 
     <!-- 外留边距给阴影 -->
-    <Border Margin="10"
+    <Border x:Name="MenuCard"
+            Margin="10"
+            Opacity="0"
+            RenderTransformOrigin="0.5,1"
             Background="{DynamicResource Theme.PopupBg}"
             BorderBrush="{DynamicResource Theme.PopupBorder}"
             BorderThickness="1"
             CornerRadius="{DynamicResource Theme.CardCorner}"
             Padding="6">
+        <Border.RenderTransform>
+            <TransformGroup>
+                <ScaleTransform x:Name="MenuCardScale" ScaleX="0.95" ScaleY="0.95" />
+                <TranslateTransform x:Name="MenuCardTranslate" Y="12" />
+            </TransformGroup>
+        </Border.RenderTransform>
         <Border.Effect>
             <DropShadowEffect Color="#000000" BlurRadius="18" ShadowDepth="4" Opacity="0.26" />
         </Border.Effect>
 
         <StackPanel>
-            <!-- 顶部名称与状态 -->
-            <Grid Margin="10,7,10,8">
-                <TextBlock Text="BlackKeep"
-                           FontSize="12.5"
-                           FontWeight="SemiBold"
-                           Foreground="{DynamicResource Theme.TextPrimary}"
-                           VerticalAlignment="Center" />
-                <Border x:Name="StatusBadge"
-                        HorizontalAlignment="Right"
-                        Background="{DynamicResource Theme.ElevatedBg}"
-                        CornerRadius="8"
-                        Padding="8,2">
-                    <TextBlock x:Name="StatusBadgeText"
-                               Text="{DynamicResource Str.StatusIdle}"
-                               FontSize="10.5"
+            <!-- 顶部名称、状态与锁定按钮（空白处可拖动） -->
+            <Grid x:Name="HeaderBar"
+                  Margin="10,6,6,7"
+                  Background="Transparent"
+                  MouseLeftButtonDown="HeaderBar_MouseLeftButtonDown">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="BlackKeep"
+                               FontSize="12.5"
                                FontWeight="SemiBold"
-                               Foreground="{DynamicResource Theme.TextSecondary}" />
-                </Border>
+                               Foreground="{DynamicResource Theme.TextPrimary}"
+                               VerticalAlignment="Center" />
+                    <Border x:Name="StatusBadge"
+                            Margin="8,0,0,0"
+                            Background="{DynamicResource Theme.ElevatedBg}"
+                            CornerRadius="8"
+                            Padding="7,2"
+                            VerticalAlignment="Center">
+                        <TextBlock x:Name="StatusBadgeText"
+                                   Text="{DynamicResource Str.StatusIdle}"
+                                   FontSize="10.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Theme.TextSecondary}" />
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <Button x:Name="PinButton"
+                            Style="{StaticResource HeaderIconButton}"
+                            ToolTip="{DynamicResource Str.TrayPin}"
+                            Click="PinButton_Click">
+                        <Path x:Name="PinIcon"
+                              Data="M 9,3 L 15,3 L 14,9 L 17,12 L 17,13.5 L 12.7,13.5 L 12.7,19.5 L 11.3,19.5 L 11.3,13.5 L 7,13.5 L 7,12 L 10,9 Z"
+                              Fill="{DynamicResource Theme.TextSecondary}"
+                              Width="13"
+                              Height="13"
+                              Stretch="Uniform"
+                              RenderTransformOrigin="0.5,0.5">
+                            <Path.RenderTransform>
+                                <RotateTransform x:Name="PinIconRotate" Angle="45" />
+                            </Path.RenderTransform>
+                        </Path>
+                    </Button>
+                    <Button x:Name="CloseMenuButton"
+                            Style="{StaticResource HeaderIconButton}"
+                            Margin="4,0,0,0"
+                            Visibility="Collapsed"
+                            ToolTip="{DynamicResource Str.TrayClose}"
+                            Click="CloseMenuButton_Click">
+                        <Path Data="M 6,6 L 14,14 M 14,6 L 6,14"
+                              Stroke="{DynamicResource Theme.TextSecondary}"
+                              StrokeThickness="1.7"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round"
+                              Width="10"
+                              Height="10"
+                              Stretch="Uniform" />
+                    </Button>
+                </StackPanel>
             </Grid>
 
             <Border Style="{StaticResource MenuDivider}" Margin="10,0,10,4" />
@@ -159,7 +235,8 @@
                                FontSize="13"
                                FontWeight="SemiBold"
                                VerticalAlignment="Center" />
-                    <Border Grid.Column="2"
+                    <Border x:Name="ScreenOffHotkeyPill"
+                            Grid.Column="2"
                             Background="{DynamicResource Theme.ElevatedBg}"
                             CornerRadius="6"
                             Padding="6,2"
@@ -179,6 +256,7 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <Border Width="28" Height="28" CornerRadius="9"
                             Background="{DynamicResource Theme.SecondaryContainer}"
@@ -193,6 +271,19 @@
                                Text="{DynamicResource Str.TrayOverlay}"
                                FontSize="13"
                                VerticalAlignment="Center" />
+                    <Border x:Name="OverlayHotkeyPill"
+                            Grid.Column="2"
+                            Background="{DynamicResource Theme.ElevatedBg}"
+                            CornerRadius="6"
+                            Padding="6,2"
+                            VerticalAlignment="Center"
+                            Visibility="Collapsed">
+                        <TextBlock x:Name="OverlayHotkeyPillText"
+                                   Text="Ctrl+Alt+B"
+                                   FontSize="10"
+                                   FontFamily="Consolas, Microsoft YaHei UI"
+                                   Foreground="{DynamicResource Theme.TextSecondary}" />
+                    </Border>
                 </Grid>
             </Button>
 
@@ -226,14 +317,21 @@
                           Stroke="{DynamicResource Theme.TextMuted}"
                           StrokeThickness="1.5"
                           Width="8" Height="5" Stretch="Uniform"
-                          VerticalAlignment="Center" />
+                          VerticalAlignment="Center"
+                          RenderTransformOrigin="0.5,0.5">
+                        <Path.RenderTransform>
+                            <RotateTransform x:Name="DisplaysChevronRotate" Angle="0" />
+                        </Path.RenderTransform>
+                    </Path>
                 </Grid>
             </Button>
 
-            <StackPanel x:Name="DisplaysDrawer" Visibility="Collapsed" Margin="10,2,10,6">
-                <WrapPanel x:Name="DisplaysQuickPanel" Margin="0,2,0,2" />
-                <StackPanel x:Name="DisplaysListPanel" />
-            </StackPanel>
+            <Border x:Name="DisplaysDrawerHost" Height="0" Opacity="0" ClipToBounds="True" Visibility="Collapsed">
+                <StackPanel x:Name="DisplaysDrawer" Margin="10,2,10,6">
+                    <WrapPanel x:Name="DisplaysQuickPanel" Margin="0,2,0,2" />
+                    <StackPanel x:Name="DisplaysListPanel" />
+                </StackPanel>
+            </Border>
 
             <!-- 定时任务折叠菜单 -->
             <Button Style="{StaticResource MenuRowButton}" Click="ToggleTimerDrawer_Click">
@@ -265,11 +363,18 @@
                           Stroke="{DynamicResource Theme.TextMuted}"
                           StrokeThickness="1.5"
                           Width="8" Height="5" Stretch="Uniform"
-                          VerticalAlignment="Center" />
+                          VerticalAlignment="Center"
+                          RenderTransformOrigin="0.5,0.5">
+                        <Path.RenderTransform>
+                            <RotateTransform x:Name="TimerChevronRotate" Angle="0" />
+                        </Path.RenderTransform>
+                    </Path>
                 </Grid>
             </Button>
 
-            <WrapPanel x:Name="TimerDrawer" Visibility="Collapsed" Margin="10,2,6,6" />
+            <Border x:Name="TimerDrawerHost" Height="0" Opacity="0" ClipToBounds="True" Visibility="Collapsed">
+                <WrapPanel x:Name="TimerDrawer" Margin="10,2,6,6" />
+            </Border>
 
             <Border Style="{StaticResource MenuDivider}" />
 

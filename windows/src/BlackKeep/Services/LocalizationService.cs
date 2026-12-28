@@ -20,7 +20,6 @@ namespace BlackKeep.Services
             ["TipClose"] = "关闭",
 
             // 主页状态卡
-            ["TagOffline"] = "离线运行",
             ["TagGuard"] = "防误触",
             ["TagHotkeyConflict"] = "快捷键冲突",
             ["TagTimer"] = "定时 {0}m",
@@ -99,6 +98,9 @@ namespace BlackKeep.Services
 
             // 设置 - 控制
             ["SectionControl"] = "控制",
+            ["LabelBlackoutMode"] = "熄屏方式",
+            ["BlackoutModeDesc"] = "快捷键触发时默认使用",
+            ["TagDefault"] = "默认",
             ["UnlockDesc"] = "长按 Esc 只在全屏时生效",
             ["HotkeyDesc"] = "点击右侧按下新键",
             ["BtnCheck"] = "检测",
@@ -165,7 +167,7 @@ namespace BlackKeep.Services
 
             // 设置 - 关于
             ["SectionAbout"] = "关于",
-            ["AboutVersion"] = "1.0.0 · 离线运行",
+            ["AboutVersion"] = "1.0.0",
             ["LabelEmergencyExit"] = "紧急退出",
             ["LabelChannel"] = "Telegram 频道",
 
@@ -186,6 +188,9 @@ namespace BlackKeep.Services
             ["TrayTimerHours"] = "{0} 小时",
             ["TrayOpen"] = "打开主界面",
             ["TrayExit"] = "退出",
+            ["TrayPin"] = "锁定不收起",
+            ["TrayPinned"] = "已锁定，点击取消",
+            ["TrayClose"] = "收起菜单",
             ["TrayTipIdle"] = "BlackKeep · 待机中",
             ["TrayTipOverlay"] = "BlackKeep · 遮罩中",
             ["TrayTipVirtualOff"] = "BlackKeep · 关屏中",
@@ -226,7 +231,6 @@ namespace BlackKeep.Services
             ["TipClose"] = "Close",
 
             // Home hero card
-            ["TagOffline"] = "Offline",
             ["TagGuard"] = "Guard",
             ["TagHotkeyConflict"] = "Key conflict",
             ["TagTimer"] = "Timer {0}m",
@@ -305,6 +309,9 @@ namespace BlackKeep.Services
 
             // Settings - Control
             ["SectionControl"] = "Control",
+            ["LabelBlackoutMode"] = "Screen-Off Mode",
+            ["BlackoutModeDesc"] = "Default mode for global shortcut",
+            ["TagDefault"] = "Default",
             ["UnlockDesc"] = "Hold Esc applies to full screen",
             ["HotkeyDesc"] = "Click to set shortcut",
             ["BtnCheck"] = "Check",
@@ -371,7 +378,7 @@ namespace BlackKeep.Services
 
             // Settings - About
             ["SectionAbout"] = "About",
-            ["AboutVersion"] = "1.0.0 · Offline",
+            ["AboutVersion"] = "1.0.0",
             ["LabelEmergencyExit"] = "Emergency Exit",
             ["LabelChannel"] = "Telegram Channel",
 
@@ -392,6 +399,9 @@ namespace BlackKeep.Services
             ["TrayTimerHours"] = "{0} h",
             ["TrayOpen"] = "Open",
             ["TrayExit"] = "Exit",
+            ["TrayPin"] = "Pin open",
+            ["TrayPinned"] = "Pinned (click to unpin)",
+            ["TrayClose"] = "Close menu",
             ["TrayTipIdle"] = "BlackKeep · Idle",
             ["TrayTipOverlay"] = "BlackKeep · Overlay",
             ["TrayTipVirtualOff"] = "BlackKeep · Screen Off",

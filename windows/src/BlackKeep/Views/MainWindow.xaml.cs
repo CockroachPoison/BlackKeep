@@ -259,6 +259,11 @@ namespace BlackKeep.Views
                 LangZhRadio.IsChecked = s.Language == AppLanguage.ZhCn;
                 LangEnRadio.IsChecked = s.Language == AppLanguage.EnUs;
 
+                ModeVirtualOffRadio.IsChecked = s.DefaultMode == BlackoutMode.VirtualDisplayOff;
+                ModeOverlayRadio.IsChecked = s.DefaultMode == BlackoutMode.Overlay;
+                VirtualDefaultBadge.Visibility = s.DefaultMode == BlackoutMode.VirtualDisplayOff ? Visibility.Visible : Visibility.Collapsed;
+                OverlayDefaultBadge.Visibility = s.DefaultMode == BlackoutMode.Overlay ? Visibility.Visible : Visibility.Collapsed;
+
                 UnlockQuickRadio.IsChecked = s.UnlockMode == UnlockMode.Quick;
                 UnlockGuardRadio.IsChecked = s.UnlockMode == UnlockMode.Guard;
 
@@ -280,6 +285,9 @@ namespace BlackKeep.Views
                 MinimizeToTraySwitch.IsChecked = s.MinimizeToTrayOnClose;
                 StartWithWindowsSwitch.IsChecked = _coordinator.AutoStartService.IsEnabled();
 
+                SummaryBlackoutModeText.Text = s.DefaultMode == BlackoutMode.Overlay
+                    ? LocalizationService.T("ModeOverlay")
+                    : LocalizationService.T("ModeVirtualOff");
                 SummaryUnlockText.Text = s.UnlockMode == UnlockMode.Guard
                     ? LocalizationService.T("UnlockGuard")
                     : LocalizationService.T("UnlockQuick");
@@ -382,9 +390,7 @@ namespace BlackKeep.Views
                 MiuixWatermarkPath.Data = MoonGeometry;
                 SetRingsBrush("Theme.HeroIdleDecor");
 
-                ModeTagBorder.Background = TryFindResource("Theme.ElevatedBg") as Brush;
-                ModeTagText.Foreground = TryFindResource("Theme.TextSecondary") as Brush;
-                ModeTagText.Text = LocalizationService.T("TagOffline");
+                ModeTagBorder.Visibility = Visibility.Collapsed;
 
                 if (!_coordinator.HotkeyService.IsHotkeyRegistered)
                 {
@@ -418,6 +424,7 @@ namespace BlackKeep.Views
                 MiuixWatermarkPath.Data = CheckCircleGeometry;
                 SetRingsBrush("Theme.HeroActiveDecor");
 
+                ModeTagBorder.Visibility = Visibility.Visible;
                 ModeTagBorder.Background = TryFindResource("Theme.HeroTagBg") as Brush;
                 ModeTagText.Foreground = TryFindResource("Theme.HeroTagFg") as Brush;
                 ModeTagText.Text = state == ActiveSessionState.OverlayActive
@@ -624,6 +631,14 @@ namespace BlackKeep.Views
                 _coordinator.ToggleDisplaySelection(deviceName);
                 UpdateDisplayHints();
             }
+        }
+
+        private void BlackoutMode_Changed(object sender, RoutedEventArgs e)
+        {
+            if (_isLoadingUi) return;
+            _coordinator.SetDefaultMode(ModeOverlayRadio.IsChecked == true
+                ? BlackoutMode.Overlay
+                : BlackoutMode.VirtualDisplayOff);
         }
 
         private void UnlockMode_Changed(object sender, RoutedEventArgs e)

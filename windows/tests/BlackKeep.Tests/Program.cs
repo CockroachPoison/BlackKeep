@@ -38,6 +38,7 @@ namespace BlackKeep.Tests
             RunTest("TestVirtualDriverAndTopologyReadOnly", TestVirtualDriverAndTopologyReadOnly);
             RunTest("TestFullSizeWpfIcon", TestFullSizeWpfIcon);
             RunTest("TestLocalizationSwitching", TestLocalizationSwitching);
+            RunTest("TestTrayMenuOutsideClickHitTest", TestTrayMenuOutsideClickHitTest);
 
             Console.WriteLine("------------------------------------");
             Console.WriteLine($"Total: {_passed + _failed}, Passed: {_passed}, Failed: {_failed}");
@@ -103,6 +104,7 @@ namespace BlackKeep.Tests
                 var service = new SettingsService(tempFile);
                 var original = new AppSettings
                 {
+                    DefaultMode = BlackoutMode.Overlay,
                     UnlockMode = UnlockMode.Guard,
                     HotkeyModifiers = MOD_CONTROL | MOD_SHIFT,
                     HotkeyVirtualKey = 0x4B, // 'K'
@@ -114,6 +116,7 @@ namespace BlackKeep.Tests
                     TimerMinutes = 90,
                     TimerAction = TimerAction.Sleep,
                     MinimizeToTrayOnClose = false,
+                    PinTrayMenu = true,
                     StartWithWindows = true,
                     UiStyle = UiStyle.Material,
                     ThemeColorMode = ThemeColorMode.PureBlack,
@@ -125,6 +128,7 @@ namespace BlackKeep.Tests
                 Assert(File.Exists(tempFile), "Config file should exist after Save.");
 
                 var reloaded = service.Load();
+                Assert(reloaded.DefaultMode == BlackoutMode.Overlay, "DefaultMode mismatch.");
                 Assert(reloaded.UnlockMode == UnlockMode.Guard, "UnlockMode mismatch.");
                 Assert(reloaded.HotkeyModifiers == original.HotkeyModifiers, "HotkeyModifiers mismatch.");
                 Assert(reloaded.HotkeyVirtualKey == 0x4B, "HotkeyVirtualKey mismatch.");
@@ -136,15 +140,18 @@ namespace BlackKeep.Tests
                 Assert(reloaded.TimerMinutes == 90, "TimerMinutes mismatch.");
                 Assert(reloaded.TimerAction == TimerAction.Sleep, "TimerAction mismatch.");
                 Assert(!reloaded.MinimizeToTrayOnClose, "MinimizeToTrayOnClose mismatch.");
+                Assert(reloaded.PinTrayMenu, "PinTrayMenu mismatch.");
                 Assert(reloaded.StartWithWindows, "StartWithWindows mismatch.");
                 Assert(reloaded.UiStyle == UiStyle.Material, "UiStyle mismatch.");
                 Assert(reloaded.ThemeColorMode == ThemeColorMode.PureBlack, "ThemeColorMode mismatch.");
                 Assert(reloaded.AccentColorHex == "#2196F3", "AccentColorHex mismatch.");
                 Assert(reloaded.Language == AppLanguage.EnUs, "Language mismatch.");
 
-                // Invalid hex & corrupt JSON fallback
+                // Invalid enum & hex & corrupt JSON fallback
+                reloaded.DefaultMode = (BlackoutMode)99;
                 reloaded.AccentColorHex = "not-a-color";
                 reloaded.Normalize();
+                Assert(reloaded.DefaultMode == BlackoutMode.VirtualDisplayOff, "Invalid DefaultMode should fall back to VirtualDisplayOff.");
                 Assert(reloaded.AccentColorHex == AccentOption.DefaultHex, "Invalid accent hex should fall back to Sakura default.");
 
                 File.WriteAllText(tempFile, "{ invalid json !!!");
@@ -316,6 +323,7 @@ namespace BlackKeep.Tests
             {
                 LocalizationService.Apply(null, AppLanguage.ZhCn);
                 Assert(LocalizationService.T("NavHome") == "主页", "ZhCn NavHome mismatch.");
+                Assert(!LocalizationService.T("AboutVersion").Contains("离线"), "ZhCn AboutVersion should not contain 离线.");
                 Assert(AccentOption.GetDisplayName("#FF9CA8") == "樱花", "ZhCn accent name mismatch.");
                 var d = new DisplayInfo { Index = 1, IsPrimary = true };
                 Assert(d.PrimaryTag == "主屏" && d.TitleText == "显示器 1", "ZhCn display label mismatch.");
@@ -324,6 +332,7 @@ namespace BlackKeep.Tests
 
                 LocalizationService.Apply(null, AppLanguage.EnUs);
                 Assert(LocalizationService.T("NavHome") == "Home", "EnUs NavHome mismatch.");
+                Assert(!LocalizationService.T("AboutVersion").Contains("Offline"), "EnUs AboutVersion should not contain Offline.");
                 Assert(AccentOption.GetDisplayName("#FF9CA8") == "Sakura", "EnUs accent name mismatch.");
                 Assert(d.PrimaryTag == "Primary" && d.TitleText == "Display 1", "EnUs display label mismatch.");
                 var enConflict = HotkeyConflictRules.EvaluateStaticConflict(MOD_CONTROL, 0x43);
@@ -333,6 +342,17 @@ namespace BlackKeep.Tests
             {
                 LocalizationService.Apply(null, AppLanguage.System);
             }
+        }
+
+        private static void TestTrayMenuOutsideClickHitTest()
+        {
+            Assert(Views.TrayMenuWindow.IsPointInsideRect(100, 100, 50, 50, 200, 200), "Inside point should hit.");
+            Assert(Views.TrayMenuWindow.IsPointInsideRect(50, 50, 50, 50, 200, 200), "Top-left boundary should hit.");
+            Assert(Views.TrayMenuWindow.IsPointInsideRect(200, 200, 50, 50, 200, 200), "Bottom-right boundary should hit.");
+            Assert(!Views.TrayMenuWindow.IsPointInsideRect(49, 100, 50, 50, 200, 200), "Left outside point should miss.");
+            Assert(!Views.TrayMenuWindow.IsPointInsideRect(201, 100, 50, 50, 200, 200), "Right outside point should miss.");
+            Assert(!Views.TrayMenuWindow.IsPointInsideRect(100, 49, 50, 50, 200, 200), "Top outside point should miss.");
+            Assert(!Views.TrayMenuWindow.IsPointInsideRect(100, 201, 50, 50, 200, 200), "Bottom outside point should miss.");
         }
     }
 }

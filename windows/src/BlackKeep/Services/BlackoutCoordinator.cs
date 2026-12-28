@@ -288,11 +288,29 @@ namespace BlackKeep.Services
             }
         }
 
+        public void SetDefaultMode(BlackoutMode mode)
+        {
+            Settings.DefaultMode = mode;
+            SaveSettings();
+        }
+
+        public void SetPinTrayMenu(bool pinned)
+        {
+            Settings.PinTrayMenu = pinned;
+            SaveSettings();
+        }
+
         public void ToggleDefaultMode()
         {
             if (_state != ActiveSessionState.Idle)
             {
                 StopActiveSession();
+                return;
+            }
+
+            if (Settings.DefaultMode == BlackoutMode.Overlay)
+            {
+                StartOverlay();
                 return;
             }
 
