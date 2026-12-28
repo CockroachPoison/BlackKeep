@@ -1,0 +1,16 @@
+# Build outputs
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.cache
+
+# Local runtime config
+BlackKeep.config.json
+*.config.json
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store

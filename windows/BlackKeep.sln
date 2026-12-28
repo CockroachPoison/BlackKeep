@@ -1,0 +1,33 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{B7E2B614-1492-4850-9A0E-3C1A6D6C2001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{B7E2B614-1492-4850-9A0E-3C1A6D6C2002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlackKeep", "src\BlackKeep\BlackKeep.csproj", "{D3C27A14-8B4A-4C91-9A34-4B9E1B430101}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlackKeep.Tests", "tests\BlackKeep.Tests\BlackKeep.Tests.csproj", "{D3C27A14-8B4A-4C91-9A34-4B9E1B430102}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D3C27A14-8B4A-4C91-9A34-4B9E1B430101}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D3C27A14-8B4A-4C91-9A34-4B9E1B430101}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D3C27A14-8B4A-4C91-9A34-4B9E1B430101}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D3C27A14-8B4A-4C91-9A34-4B9E1B430101}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D3C27A14-8B4A-4C91-9A34-4B9E1B430102}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D3C27A14-8B4A-4C91-9A34-4B9E1B430102}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D3C27A14-8B4A-4C91-9A34-4B9E1B430102}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D3C27A14-8B4A-4C91-9A34-4B9E1B430102}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D3C27A14-8B4A-4C91-9A34-4B9E1B430101} = {B7E2B614-1492-4850-9A0E-3C1A6D6C2001}
+		{D3C27A14-8B4A-4C91-9A34-4B9E1B430102} = {B7E2B614-1492-4850-9A0E-3C1A6D6C2002}
+	EndGlobalSection
+EndGlobal

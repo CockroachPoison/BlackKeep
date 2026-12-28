@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ApplicationIcon>Assets\BlackKeep.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>BlackKeep</AssemblyName>
+    <RootNamespace>BlackKeep</RootNamespace>
+    <Product>BlackKeep 黑守</Product>
+    <Company>BlackKeep Contributors</Company>
+    <Description>极简纯离线黑屏挂机保活工具（双模式 · 多屏独立 · 防误触）</Description>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Deterministic>true</Deterministic>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\BlackKeep.ico" />
+    <EmbeddedResource Include="Assets\VirtualDisplayDriver-x64.Driver.Only.zip"
+                      LogicalName="BlackKeep.Assets.VirtualDisplayDriver-x64.Driver.Only.zip" />
+  </ItemGroup>
+</Project>
